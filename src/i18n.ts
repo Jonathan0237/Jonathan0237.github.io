@@ -18,7 +18,11 @@ export const ui = {
     experience: { fr: 'Parcours', en: 'Experience' },
     projects: { fr: 'Projets', en: 'Projects' },
     skills: { fr: 'Compétences', en: 'Skills' },
+    education: { fr: 'Formations', en: 'Education' },
     contact: { fr: 'Contact', en: 'Contact' },
+  },
+  target: {
+    title: { fr: 'Postes recherchés', en: 'Roles I’m looking for' },
   },
   hero: {
     hello: { fr: 'Bonjour, je suis', en: "Hi, I'm" },
@@ -85,7 +89,7 @@ export const ui = {
       fr: 'Projet en évolution : je continue de l’améliorer et cette page est mise à jour à chaque nouvelle étape.',
       en: 'Evolving project: I keep improving it, and this page is updated at each new step.',
     },
-    evolvingBadge: { fr: 'Projets en évolution · mis à jour régulièrement · dernière mise à jour : octobre 2026', en: 'Evolving projects · updated regularly · last update: October 2026' },
+    evolvingBadge: { fr: 'Projets en évolution · mis à jour régulièrement · dernière mise à jour : décembre 2026', en: 'Evolving projects · updated regularly · last update: December 2026' },
     verify: { fr: 'Vérifier', en: 'Verify' },
     doc: { fr: 'Attestation', en: 'Certificate' },
     architecture: { fr: 'Comment ça marche', en: 'How it works' },

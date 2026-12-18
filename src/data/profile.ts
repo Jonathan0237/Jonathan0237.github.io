@@ -39,6 +39,23 @@ export const profile = {
   phoneHref: 'tel:+33616508814',
   linkedin: 'https://www.linkedin.com/in/jonathan-simo-511322264',
   github: 'https://github.com/Jonathan0237',
+  /** Encart « Postes recherchés » pour les recruteurs. */
+  target: {
+    roles: [
+      { fr: 'Ingénieur DevOps', en: 'DevOps Engineer' },
+      { fr: 'Ingénieur intégration & validation système', en: 'System Integration & Validation Engineer' },
+      { fr: 'Ingénieur test système', en: 'System Test Engineer' },
+      { fr: 'Ingénieur systèmes contrôle-commande', en: 'Control Systems Engineer' },
+      { fr: 'Consultant en systèmes d’information', en: 'Information Systems Consultant' },
+    ] as L[],
+    facts: [
+      { icon: 'file', label: { fr: 'Contrat', en: 'Contract' }, value: { fr: 'CDI', en: 'Permanent (CDI)' } },
+      { icon: 'clock', label: { fr: 'Disponibilité', en: 'Availability' }, value: { fr: 'Immédiate', en: 'Immediate' } },
+      { icon: 'pin', label: { fr: 'Mobilité', en: 'Location' }, value: { fr: 'Toute la France', en: 'Anywhere in France' } },
+      { icon: 'globe', label: { fr: 'Langues', en: 'Languages' }, value: { fr: 'Français · anglais B2', en: 'French · English B2' } },
+      { icon: 'car', label: { fr: 'Permis', en: 'Licence' }, value: { fr: 'Permis B', en: 'Driving licence (B)' } },
+    ] as { icon: string; label: L; value: L }[],
+  },
   about: [
     {
       fr: "Ingénieur diplômé de l'ECAM-EPMI (titre CTI) et du Mastère Spécialisé Conseil et Management en Système d'Information de l'IMT Business School, j'ai passé trois ans en alternance dans deux grands groupes industriels.",
@@ -602,8 +619,8 @@ export const softSkills: { icon: string; title: L; proof: L }[] = [
     icon: 'sparkles',
     title: { fr: 'Curiosité et apprentissage continu', en: 'Curiosity and continuous learning' },
     proof: {
-      fr: 'Mastère Spécialisé, formations en ligne et projets personnels.',
-      en: 'Post-master’s degree, online courses and personal projects.',
+      fr: 'Mastère Spécialisé, programme McKinsey.org Forward, formations en ligne et projets personnels.',
+      en: 'Post-master’s degree, McKinsey.org Forward programme, online courses and personal projects.',
     },
   },
   {
@@ -628,6 +645,14 @@ export type Cert = {
 
 export const certifications: Cert[] = [
   {
+    name: { fr: 'McKinsey.org Forward Program', en: 'McKinsey.org Forward Program' },
+    issuer: 'McKinsey.org',
+    date: {
+      fr: '2026 · résolution de problèmes, communication, numérique et IA',
+      en: '2026 · problem solving, communication, digital & AI',
+    },
+  },
+  {
     name: { fr: 'DELF, niveau B2', en: 'DELF, B2 level' },
     issuer: 'France Éducation international',
     date: { fr: 'avril 2022 · 80,5 / 100', en: 'April 2022 · 80.5 / 100' },
@@ -641,7 +666,7 @@ export const certifications: Cert[] = [
   {
     name: { fr: 'Docker pour DevOps', en: 'Docker for DevOps' },
     issuer: 'Udemy',
-    date: { fr: '2025', en: '2025' },
+    date: { fr: '2026', en: '2026' },
     url: 'https://www.udemy.com/certificate/UC-8fb379c3-4e2c-4840-9ef3-d1d030b11359/',
   },
   {

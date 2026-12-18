@@ -74,7 +74,20 @@ const filters = [
     <div class="about-grid">
       <div class="about-text reveal">
         {profile.about.map((p) => <p>{t(p, lang)}</p>)}
-        <p class="loc muted"><Icon name="pin" size={16} /> {t(profile.location, lang)}</p>
+        <div class="target card">
+          <h3><Icon name="target" size={18} /> {t(ui.target.title, lang)}</h3>
+          <ul class="target-roles">
+            {profile.target.roles.map((r) => <li>{t(r, lang)}</li>)}
+          </ul>
+          <dl class="target-facts">
+            {profile.target.facts.map((f) => (
+              <div>
+                <dt><Icon name={f.icon} size={15} /> {t(f.label, lang)}</dt>
+                <dd>{t(f.value, lang)}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
       <div class="about-visual reveal">
       <figure class="about-photo">
@@ -442,11 +455,55 @@ const filters = [
     gap: 18px;
     font-size: 1.05rem;
   }
-  .loc {
-    display: inline-flex;
+  .target {
+    margin-top: 6px;
+    padding: 20px 22px;
+    font-size: 0.92rem;
+  }
+  .target h3 {
+    display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 0.92rem;
+    margin: 0 0 12px;
+    font-size: 1rem;
+    color: var(--accent);
+  }
+  .target-roles {
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .target-roles li {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+  .target-facts {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .target-facts dt {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.7;
+  }
+  .target-facts dd {
+    margin: 2px 0 0;
+    font-weight: 600;
   }
   .about-visual {
     position: relative;
