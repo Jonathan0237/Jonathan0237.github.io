@@ -648,9 +648,10 @@ export const certifications: Cert[] = [
     name: { fr: 'McKinsey.org Forward Program', en: 'McKinsey.org Forward Program' },
     issuer: 'McKinsey.org',
     date: {
-      fr: '2026 · résolution de problèmes, communication, numérique et IA',
-      en: '2026 · problem solving, communication, digital & AI',
+      fr: 'déc. 2026 · résolution de problèmes, communication, numérique',
+      en: 'Dec 2026 · problem solving, communication, digital',
     },
+    url: 'https://www.credly.com/badges/7661c1e6-6626-4b9a-a742-a74f4094e94e',
   },
   {
     name: { fr: 'DELF, niveau B2', en: 'DELF, B2 level' },
