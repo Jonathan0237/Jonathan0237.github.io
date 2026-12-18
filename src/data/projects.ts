@@ -9,12 +9,14 @@ import jhApres from '../assets/projects/jhouns/bloc-9-apres-partie.png';
 import jhNotifs from '../assets/projects/jhouns/bloc-9-notifications.png';
 import jhProfil from '../assets/projects/jhouns/bloc-10-profil.png';
 import jhModeration from '../assets/projects/jhouns/bloc-10-moderation.png';
-import jhNuitAccueil from '../assets/projects/jhouns/bloc-12-nuit-accueil.png';
 import jhNuitTerrain from '../assets/projects/jhouns/bloc-12-nuit-terrain.png';
 import jhCriteres from '../assets/projects/jhouns/bloc-15-criteres.png';
 import jhAnglais from '../assets/projects/jhouns/bloc-14-anglais.png';
 import jhPcAccueil from '../assets/projects/jhouns/bloc-13-ordinateur-accueil.png';
 import jhPcNuit from '../assets/projects/jhouns/bloc-13-ordinateur-nuit.png';
+import jhJeSuisLa from '../assets/projects/jhouns/v1-je-suis-la.png';
+import jhHistorique from '../assets/projects/jhouns/v1-historique.png';
+import jhInviter from '../assets/projects/jhouns/v1-inviter.png';
 import jeConnexion from '../assets/projects/jestion/connexion.png';
 import jeDashboard from '../assets/projects/jestion/tableau-de-bord.png';
 import jeUsers from '../assets/projects/jestion/utilisateurs.png';
@@ -58,7 +60,7 @@ export type Project = {
   name: string;
   /** software = projet purement informatique ; engineering = projet d'ingénierie (matériel, prototype). */
   category: 'software' | 'engineering';
-  state: 'progress' | 'done' | 'prototype';
+  state: 'progress' | 'done' | 'prototype' | 'paused';
   confidential?: boolean;
   diagram?: string;
   metrics?: Metric[];
@@ -73,6 +75,8 @@ export type Project = {
   stack: string[];
   repo?: string;
   demo?: string;
+  /** Autres liens publics (questionnaire testeurs, etc.). */
+  links?: { label: L; href: string; icon?: string }[];
   /** Couleur d'accent de la couverture générée quand il n'y a pas de capture. */
   hue: number;
   icon: 'ball' | 'bolt' | 'bank' | 'flame' | 'chip' | 'box' | 'egg' | 'globe' | 'chart';
@@ -99,16 +103,20 @@ export const projects: Project[] = [
     state: 'progress',
     diagram: 'jhouns',
     summary: {
-      fr: 'Application web pour trouver des partenaires de sport et des terrains près de chez soi en Île-de-France, construite comme un vrai produit avec une démarche DevOps.',
-      en: 'Web app to find sports partners and pitches nearby in the Paris area, built like a real product with a DevOps mindset.',
+      fr: 'Site et application mobile pour trouver des partenaires de sport et des terrains près de chez soi en Île-de-France. En ligne depuis décembre 2026, en test auprès des premiers joueurs.',
+      en: 'Website and mobile app to find sports partners and pitches nearby in the Paris area. Live since December 2026, being tested by its first players.',
     },
     context: {
       fr: 'Projet personnel, 2026. Footballeur depuis plus de dix ans, je voulais un moyen simple de compléter une équipe ou de trouver un terrain libre.',
       en: 'Personal project, 2026. As a football player for over ten years, I wanted a simple way to fill a team or find a free pitch.',
     },
-    role: { fr: 'Conception, développement full-stack, CI/CD', en: 'Design, full-stack development, CI/CD' },
+    role: { fr: 'Conception, développement full-stack et mobile, CI/CD, mise en ligne', en: 'Design, full-stack and mobile development, CI/CD, deployment' },
     period: { fr: '2026 — aujourd’hui', en: '2026 — present' },
-    stack: ['TypeScript', 'Next.js', 'React', 'NestJS', 'PostgreSQL', 'Docker', 'GitHub Actions'],
+    stack: ['TypeScript', 'Next.js', 'React', 'React Native', 'NestJS', 'PostgreSQL', 'Docker', 'GitHub Actions', 'Render'],
+    demo: 'https://jhouns.onrender.com',
+    links: [
+      { label: { fr: 'Donner mon avis', en: 'Give feedback' }, href: 'https://jhouns.onrender.com/avis', icon: 'heart' },
+    ],
     hue: 78,
     icon: 'ball',
     cover: jhAccueil,
@@ -123,10 +131,12 @@ export const projects: Project[] = [
       { src: jhCarte, alt: { fr: 'Carte des terrains avec filtres par sport', en: 'Map of pitches with sport filters' } },
       { src: jhPartie, alt: { fr: 'Détail d’une partie et inscription', en: 'Game details and sign-up' } },
       { src: jhCreer, alt: { fr: 'Création d’une partie', en: 'Creating a game' } },
-      { src: jhCriteres, alt: { fr: 'Recherche de terrains par critères', en: 'Searching pitches by filters' } },
-      { src: jhNuitAccueil, alt: { fr: 'L’accueil en mode nuit', en: 'Home in night mode' } },
-      { src: jhAnglais, alt: { fr: 'Le site aussi en anglais', en: 'The site in English too' } },
+      { src: jhInviter, alt: { fr: 'Inviter ses amis avec un lien, même sans compte', en: 'Inviting friends with a link, even without an account' } },
+      { src: jhJeSuisLa, alt: { fr: 'Le jour J : valider sa présence au terrain', en: 'Game day: confirming you are at the pitch' } },
       { src: jhApres, alt: { fr: 'Après la partie : avis et remerciements', en: 'After the game: ratings and thanks' } },
+      { src: jhHistorique, alt: { fr: 'Historique des parties jouées', en: 'History of games played' } },
+      { src: jhCriteres, alt: { fr: 'Recherche de terrains par critères', en: 'Searching pitches by filters' } },
+      { src: jhAnglais, alt: { fr: 'Le site aussi en anglais', en: 'The site in English too' } },
       { src: jhNotifs, alt: { fr: 'Notifications', en: 'Notifications' } },
       { src: jhProfil, alt: { fr: 'Profil joueur', en: 'Player profile' } },
       { src: jhModeration, alt: { fr: 'Écran de modération', en: 'Moderation screen' } },
@@ -152,15 +162,24 @@ export const projects: Project[] = [
         fr: 'Une interface soignée : mode jour et mode nuit, vue ordinateur dédiée, site en français ou en anglais.',
         en: 'A polished interface: day and night modes, a dedicated desktop view, site in French or English.',
       },
+      {
+        fr: 'Une application mobile Android et iPhone qui partage la même API que le site.',
+        en: 'An Android and iPhone mobile app that shares the same API as the website.',
+      },
+      {
+        fr: 'Une mise en ligne à coût nul, puis des retours de vrais testeurs recueillis directement dans l’application.',
+        en: 'A zero-cost deployment, then feedback from real testers collected right inside the app.',
+      },
     ],
     outcome: [
-      { fr: 'Plus de 25 pull requests fusionnées, une CI verte à chaque étape.', en: 'Over 25 merged pull requests, green CI at every step.' },
-      { fr: 'Un premier parcours complet, de l’inscription jusqu’à la partie jouée.', en: 'A first complete flow, from sign-up to the game being played.' },
-      { fr: 'Sur téléphone comme sur ordinateur, en mode jour ou nuit, en français ou en anglais.', en: 'On phone and desktop, in day or night mode, in French or English.' },
+      { fr: 'En ligne depuis décembre 2026 : site, API, base de données et e-mails hébergés gratuitement.', en: 'Live since December 2026: website, API, database and emails hosted for free.' },
+      { fr: 'Une cinquantaine de pull requests fusionnées, une CI verte à chaque étape.', en: 'Around fifty merged pull requests, green CI at every step.' },
+      { fr: 'Le parcours complet du joueur, de l’invitation reçue jusqu’à la partie jouée et notée.', en: 'The full player journey, from receiving an invitation to the game being played and rated.' },
+      { fr: 'Respect des données personnelles : page de confidentialité et suppression du compte en un clic.', en: 'Personal data done right: a privacy page and one-click account deletion.' },
     ],
     learned: {
-      fr: 'Découper un produit en petits blocs livrables et laisser la CI garder la qualité. Le projet continue d’avancer, avec la mise en ligne comme prochaine étape.',
-      en: 'Slicing a product into small shippable blocks and letting CI guard quality. The project keeps moving, with deployment as the next step.',
+      fr: 'Découper un produit en petits blocs livrables, laisser la CI garder la qualité, puis le confronter à de vrais utilisateurs. La phase de test est en cours : vos retours sont les bienvenus.',
+      en: 'Slicing a product into small shippable blocks, letting CI guard quality, then putting it in front of real users. Testing is under way: feedback is welcome.',
     },
   },
   {
@@ -168,7 +187,7 @@ export const projects: Project[] = [
     video: true,
     name: 'Pôle IT · ECAM-EPMI',
     category: 'software',
-    state: 'progress',
+    state: 'done',
     diagram: 'pole-it',
     summary: {
       fr: 'Site vitrine et formulaires en ligne pour le Pôle IT d’une école d’ingénieurs : projet de groupe de 2022 en HTML, CSS et JavaScript, refondu en 2026 en application web PHP complète, sécurisée et testée.',
@@ -339,7 +358,7 @@ export const projects: Project[] = [
     video: true,
     name: 'SSOCE',
     category: 'software',
-    state: 'progress',
+    state: 'paused',
     diagram: 'ssoce',
     summary: {
       fr: "Suivi en temps réel de la température d'un local à partir d'un capteur, pour mieux piloter le chauffage et optimiser la consommation d'énergie.",
@@ -350,7 +369,7 @@ export const projects: Project[] = [
       en: 'School then personal project, tied to my energy-transition studies at ECAM-EPMI.',
     },
     role: { fr: 'Conception et développement (back-end et application de bureau)', en: 'Design and development (back end and desktop app)' },
-    period: { fr: 'nov. 2024 — aujourd’hui', en: 'Nov 2024 — present' },
+    period: { fr: 'nov. 2024 — 2026 · en pause', en: 'Nov 2024 — 2026 · on hold' },
     stack: ['Java', 'Spring Boot', 'JavaFX', 'IoT'],
     hue: 150,
     icon: 'chip',
@@ -373,7 +392,7 @@ export const projects: Project[] = [
     ],
     outcome: [
       { fr: 'Un premier parcours complet, de la connexion au suivi des mesures.', en: 'A first complete flow, from login to tracking the readings.' },
-      { fr: 'Le projet continue d’avancer, étape par étape.', en: 'The project keeps moving forward, step by step.' },
+      { fr: 'Projet en pause pour le moment, pour me concentrer sur JHouns.', en: 'Project on hold for now, to focus on JHouns.' },
       { fr: 'Captures réalisées avec un capteur simulé et un compte fictif.', en: 'Screenshots taken with a simulated sensor and a fictional account.' },
     ],
   },

@@ -46,8 +46,11 @@ const metrics = (p.metrics ?? []).map((m) => {
         <a href={p.repo} class="btn btn-primary" target="_blank" rel="noopener"><Icon name="github" size={18} /> {t(ui.project.code, lang)}</a>
       )}
       {p.demo && (
-        <a href={p.demo} class="btn btn-ghost" target="_blank" rel="noopener"><Icon name="external" size={18} /> {t(ui.project.demo, lang)}</a>
+        <a href={p.demo} class={p.repo ? 'btn btn-ghost' : 'btn btn-primary'} target="_blank" rel="noopener"><Icon name="external" size={18} /> {t(ui.project.demo, lang)}</a>
       )}
+      {p.links?.map((l) => (
+        <a href={l.href} class="btn btn-ghost" target="_blank" rel="noopener"><Icon name={l.icon ?? 'external'} size={18} /> {t(l.label, lang)}</a>
+      ))}
     </div>
   </header>
 

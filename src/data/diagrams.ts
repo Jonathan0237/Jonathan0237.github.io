@@ -8,20 +8,21 @@ export type Diagram = { caption: L; width: number; height: number; nodes: DNode[
 export const diagrams: Record<string, Diagram> = {
   jhouns: {
     caption: {
-      fr: 'Architecture de JHouns : le site, l’API et la base tournent ensemble avec Docker Compose, et chaque pull request passe par la CI.',
-      en: 'JHouns architecture: site, API and database run together with Docker Compose, and every pull request goes through CI.',
+      fr: 'Architecture de JHouns : le site, l’application mobile et l’API partagent la même base. Chaque pull request passe par la CI avant d’être mise en ligne.',
+      en: 'JHouns architecture: the website, the mobile app and the API share the same database. Every pull request goes through CI before going live.',
     },
-    width: 730,
+    width: 900,
     height: 380,
     groups: [{ x: 180, y: 40, w: 520, h: 150, label: 'Docker Compose' }],
     nodes: [
-      { id: 'user', x: 90, y: 115, w: 120, label: { fr: 'Joueur', en: 'Player' }, sub: { fr: 'navigateur', en: 'browser' }, hue: 45 },
+      { id: 'user', x: 90, y: 115, w: 120, label: { fr: 'Joueur', en: 'Player' }, sub: { fr: 'site ou appli', en: 'site or app' }, hue: 45 },
       { id: 'web', x: 280, y: 115, label: 'Next.js', sub: { fr: 'site web', en: 'web app' }, hue: 220 },
       { id: 'api', x: 450, y: 115, label: 'NestJS', sub: 'API REST', hue: 340 },
       { id: 'db', x: 620, y: 115, label: 'PostgreSQL', sub: { fr: 'base de données', en: 'database' }, hue: 205 },
       { id: 'pr', x: 280, y: 300, label: 'Pull request', sub: 'GitHub', hue: 260 },
       { id: 'ci', x: 450, y: 300, label: 'GitHub Actions', sub: 'build + tests', hue: 170 },
       { id: 'main', x: 620, y: 300, label: 'main', sub: { fr: 'branche protégée', en: 'protected branch' }, hue: 130 },
+      { id: 'cloud', x: 800, y: 300, label: 'Render', sub: { fr: 'mise en ligne', en: 'deployment' }, hue: 290 },
     ],
     edges: [
       { from: 'user', to: 'web' },
@@ -29,6 +30,7 @@ export const diagrams: Record<string, Diagram> = {
       { from: 'api', to: 'db' },
       { from: 'pr', to: 'ci' },
       { from: 'ci', to: 'main', label: '✓' },
+      { from: 'main', to: 'cloud' },
     ],
   },
   ssoce: {

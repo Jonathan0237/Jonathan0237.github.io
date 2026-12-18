@@ -66,8 +66,8 @@ export const profile = {
       en: 'At Enedis (EDF group), I helped integrate and qualify the virtualised control systems of electrical substations, under the IEC 61850 standard. At Alfa Laval, I helped evolve a Java business application used across the group, and took part in setting up its REST APIs, from the initial research to the first building blocks.',
     },
     {
-      fr: "Je suis aujourd'hui à la recherche de nouvelles opportunités et disponible immédiatement. En parallèle, je construis JHouns, une application web pour trouver des partenaires de sport, qui me sert de terrain d'apprentissage DevOps. J'aime les systèmes qui marchent, et comprendre pourquoi ils marchent.",
-      en: "I'm now looking for new opportunities and can start immediately. Meanwhile, I'm building JHouns, a web app to find sports partners, which doubles as my DevOps playground. I like systems that work, and understanding why they work.",
+      fr: "Je suis aujourd'hui à la recherche de nouvelles opportunités et disponible immédiatement. En parallèle, je construis JHouns, un site et une application mobile pour trouver des partenaires de sport, en ligne depuis décembre 2026, qui me sert de terrain d'apprentissage DevOps. J'aime les systèmes qui marchent, et comprendre pourquoi ils marchent.",
+      en: "I'm now looking for new opportunities and can start immediately. Meanwhile, I'm building JHouns, a website and mobile app to find sports partners, live since December 2026, which doubles as my DevOps playground. I like systems that work, and understanding why they work.",
     },
   ] as L[],
   stats: [
@@ -531,7 +531,7 @@ export const skillDomains: SkillDomain[] = [
       fr: 'Du logiciel métier Java à l’application web moderne.',
       en: 'From business Java software to modern web apps.',
     },
-    items: ['Java', 'Spring Boot', 'JavaFX', 'Python', 'TypeScript', 'Next.js', 'React', 'NestJS', 'JavaScript', 'HTML / CSS', 'PHP', 'API REST', 'C / C++', 'VBA'],
+    items: ['Java', 'Spring Boot', 'JavaFX', 'Python', 'TypeScript', 'Next.js', 'React', 'React Native', 'NestJS', 'JavaScript', 'HTML / CSS', 'PHP', 'API REST', 'C / C++', 'VBA'],
     usedAt: ['Alfa Laval', 'JHouns', 'Jestion'],
     hue: 290,
   },
@@ -627,8 +627,8 @@ export const softSkills: { icon: string; title: L; proof: L }[] = [
     icon: 'compass',
     title: { fr: 'Autonomie et initiative', en: 'Autonomy and initiative' },
     proof: {
-      fr: 'JHouns, mené sur mon temps libre de l’idée aux premières versions, comme un vrai produit.',
-      en: 'JHouns, taken from idea to first releases in my free time, like a real product.',
+      fr: 'JHouns, mené sur mon temps libre de l’idée à la mise en ligne, comme un vrai produit.',
+      en: 'JHouns, taken from idea to live release in my free time, like a real product.',
     },
   },
 ];

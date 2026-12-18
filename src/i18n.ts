@@ -64,7 +64,7 @@ export const ui = {
     videoNote: { fr: 'Présentation animée, sans son, réalisée à partir des captures et du schéma.', en: 'Silent animated walkthrough, made from the screenshots and the diagram.' },
     videoBadge: { fr: 'Vidéo', en: 'Video' },
     code: { fr: 'Code source', en: 'Source code' },
-    demo: { fr: 'Démo', en: 'Live demo' },
+    demo: { fr: 'Voir en ligne', en: 'See it live' },
     back: { fr: 'Tous les projets', en: 'All projects' },
     backMission: { fr: 'Retour au parcours', en: 'Back to experience' },
     mission: { fr: 'Mission en alternance', en: 'Work-study mission' },
@@ -105,6 +105,7 @@ export const ui = {
     progress: { fr: 'En cours', en: 'In progress' },
     done: { fr: 'Terminé', en: 'Completed' },
     prototype: { fr: 'Prototype', en: 'Prototype' },
+    paused: { fr: 'En pause', en: 'On hold' },
   },
   categories: {
     software: { fr: 'Informatique', en: 'Software' },

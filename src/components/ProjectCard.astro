@@ -45,6 +45,9 @@ const href = projectPath(p.slug, lang);
       {p.repo && (
         <a href={p.repo} class="link subtle" target="_blank" rel="noopener"><Icon name="github" size={16} /> {t(ui.project.code, lang)}</a>
       )}
+      {!p.repo && p.demo && (
+        <a href={p.demo} class="link subtle" target="_blank" rel="noopener"><Icon name="external" size={16} /> {t(ui.project.demo, lang)}</a>
+      )}
     </div>
   </div>
 </article>
@@ -100,6 +103,10 @@ const href = projectPath(p.slug, lang);
   .state {
     border-color: var(--border);
     color: var(--text-muted);
+  }
+  .state.paused {
+    color: var(--accent-3);
+    border-color: color-mix(in srgb, var(--accent-3) 40%, transparent);
   }
   .state.progress {
     color: #22c55e;
